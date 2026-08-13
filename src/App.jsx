@@ -40,7 +40,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
-        <Certificates />
+        {/* <Certificates /> */}
         <Stats />
         <Experience />
         <Contact />

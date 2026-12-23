@@ -1,50 +1,58 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
       colors: {
-        background: '#000319',
-        black: {
-          DEFAULT: '#000',
-          100: '#000319',
-          200: 'rgba(17, 25, 40, 0.75)',
+        bg: {
+          primary: 'var(--bg-primary)',
+          secondary: 'var(--bg-secondary)',
+          elevated: 'var(--bg-elevated)',
         },
-        primary: '#CBACF9',
-        secondary: '#8B5CF6',
-        accent: '#06B6D4',
-        purple: '#CBACF9',
-        blue: {
-          100: '#E4ECFF'
-        }
+        border: {
+          DEFAULT: 'var(--border-default)',
+          subtle: 'var(--border-subtle)',
+          strong: 'var(--border-strong)',
+        },
+        ink: {
+          primary: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
+          inverse: 'var(--text-inverse)',
+        },
+        accent: {
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-hover)',
+          muted: 'var(--accent-muted)',
+        },
+        tone: {
+          progress: 'var(--tone-progress)',
+          danger: 'var(--tone-danger)',
+        },
       },
       fontFamily: {
-        poppins: ['Poppins', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
       },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'spotlight': 'spotlight 2s ease .75s 1 forwards',
-        'shimmer': 'shimmer 2s linear infinite',
+      fontSize: {
+        display: ['clamp(2.25rem, 5vw, 3.75rem)', { lineHeight: '1.06', letterSpacing: '-0.025em' }],
+        heading: ['clamp(1.625rem, 2.8vw, 2.25rem)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        spotlight: {
-          '0%': { opacity: 0, transform: 'translate(-72%, -62%) scale(0.5)' },
-          '100%': { opacity: 1, transform: 'translate(-50%,-40%) scale(1)' },
-        },
-        shimmer: {
-          from: { backgroundPosition: '0 0' },
-          to: { backgroundPosition: '-200% 0' },
-        },
-      }
+      borderRadius: {
+        control: '0.375rem',
+        card: '0.75rem',
+        panel: '0.875rem',
+      },
+      maxWidth: {
+        container: '72rem',
+      },
+      transitionTimingFunction: {
+        brand: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
     },
   },
   plugins: [],
-}
+};

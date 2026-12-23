@@ -1,56 +1,54 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { PROFILE } from '../data/profile';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const About = () => {
   return (
-    <section id="about" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-5 gap-4 lg:gap-8 mx-auto w-full">
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl border border-white/[0.1] transition duration-200 lg:col-span-3 md:col-span-6 lg:row-span-2 min-h-[40vh] lg:min-h-[60vh] black-gradient p-8 lg:p-10 flex flex-col justify-end"
-          >
-            <div className="font-sans text-xl lg:text-4xl max-w-lg font-bold z-10 text-white leading-tight">
-              I am a passionate Data Science student and Full Stack Developer.
-            </div>
-            <p className="text-[#C1C2D3] mt-4 z-10 max-w-md text-sm md:text-base">
-              Driven by an insatiable curiosity for AI and modern web development, I thrive in translating complex problems into elegant software solutions.
+    <section id="about" className="section-band bg-bg-secondary border-b border-border">
+      <div className="container-shell">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <p className="section-kicker mb-3">01 · About</p>
+            <h2 className="section-title mb-6">
+              Focused on systems that hold up under real inputs
+            </h2>
+            <p className="text-base text-ink-primary leading-relaxed mb-4">
+              {PROFILE.aboutLead}
             </p>
-          </motion.div>
+            {PROFILE.aboutParagraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mb-4 last:mb-0"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="relative overflow-hidden rounded-3xl border border-white/[0.1] transition duration-200 lg:col-span-2 md:col-span-3 min-h-[25vh] black-gradient p-8 flex flex-col items-center justify-center text-center"
-          >
-            <div className="font-sans text-xl lg:text-3xl font-bold z-10 text-white">
-              Open to Internships
-            </div>
-            <p className="text-[#C1C2D3] mt-2 text-sm md:text-base">
-              Currently seeking opportunities to learn, grow, and make a meaningful impact.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="relative overflow-hidden rounded-3xl border border-white/[0.1] transition duration-200 lg:col-span-2 md:col-span-3 min-h-[25vh] black-gradient p-8 flex flex-col items-center justify-center text-center"
-          >
-             <div className="font-sans text-xl lg:text-3xl font-bold z-10 text-white">
-              Constant Learner
-            </div>
-            <p className="text-[#C1C2D3] mt-2 text-sm md:text-base">
-              I thrive in challenging environments and constantly push myself to master new technologies.
-            </p>
-          </motion.div>
-          
+          <div className="lg:col-span-7 border-t border-border divide-y divide-border">
+            {PROFILE.focusAreas.map((area, index) => (
+              <motion.div
+                key={area.label}
+                initial={{ y: 8 }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.3, delay: index * 0.04, ease: EASE }}
+                className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+              >
+                <span className="sm:col-span-1 font-mono text-xs text-accent tabular-figures">
+                  0{index + 1}
+                </span>
+                <h3 className="sm:col-span-4 text-base font-medium text-ink-primary">
+                  {area.label}
+                </h3>
+                <p className="sm:col-span-7 text-sm text-ink-secondary leading-relaxed">
+                  {area.detail}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

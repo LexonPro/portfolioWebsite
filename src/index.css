@@ -1,48 +1,115 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --bg-primary: #101214;
+  --bg-secondary: #171a1d;
+  --bg-elevated: #1d2125;
+  --border-subtle: rgba(242, 242, 239, 0.08);
+  --border-default: #303638;
+  --border-strong: rgba(242, 242, 239, 0.22);
+  --text-primary: #f2f2ef;
+  --text-secondary: #a4aaa9;
+  /* Slightly lifted from #777f80 for reliable >= 4.5:1 contrast on #171a1d / #1d2125 */
+  --text-muted: #8a9293;
+  --text-inverse: #101214;
+  --accent: #a3b18a;
+  --accent-hover: #b2bf9b;
+  --accent-muted: rgba(163, 177, 138, 0.14);
+  --tone-progress: #c4b07e;
+  --tone-danger: #cf8c84;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply bg-background text-gray-200 font-poppins selection:bg-purple/30 selection:text-white antialiased overflow-x-hidden;
+    @apply bg-bg-primary text-ink-primary font-sans antialiased overflow-x-clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(163, 177, 138, 0.28);
+    color: #f2f2ef;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-@layer utilities {
-  .glass {
-    @apply bg-black-200 backdrop-blur-lg border border-white/10;
+@layer components {
+  .container-shell {
+    @apply max-w-container mx-auto px-6 sm:px-8;
   }
 
-  .black-gradient {
-    background: linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%);
+  .section-band {
+    @apply py-20 sm:py-24;
   }
 
-  .bg-grid-white {
-    background-size: 50px 50px;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  .section-kicker {
+    @apply font-mono text-xs font-normal text-accent tracking-[0.02em];
   }
 
-  .gradient-text {
-    @apply text-transparent bg-clip-text bg-gradient-to-r from-purple via-secondary to-blue-100;
+  .section-title {
+    @apply text-heading font-medium text-ink-primary;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-control bg-ink-primary text-ink-inverse text-sm font-medium transition-[background-color,transform] duration-150 ease-brand hover:bg-[#e5e5df] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-control bg-bg-elevated border border-border text-ink-primary text-sm font-medium transition-[background-color,border-color,transform] duration-150 ease-brand hover:border-border-strong hover:bg-[#23282d] active:scale-[0.98];
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-control focus:bg-ink-primary focus:text-ink-inverse focus:text-sm focus:font-medium;
+  }
+
+  .tabular-figures {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Custom Scrollbar */
+/* Override third-party calendar footer wrapping cleanly inside dark container */
+.portfolio-calendar .react-activity-calendar__footer {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-background;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-white/20 rounded-full hover:bg-white/30 transition-colors;
+  background: #303638;
+  border-radius: 9999px;
 }
 
-html {
-  scroll-behavior: smooth;
+::-webkit-scrollbar-thumb:hover {
+  background: #464e51;
 }

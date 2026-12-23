@@ -1,90 +1,100 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaBriefcase } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { EXPERIENCE_GROUPS } from '../data/experience';
+import { sanitizeExternalUrl } from '../utils/security';
 
-const TimelineItem = ({ data, isEducation, index }) => (
-  <motion.div 
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, delay: index * 0.1 }}
-    className="relative pl-8 sm:pl-32 py-6 group"
-  >
-    <div className="flex flex-col sm:flex-row items-start mb-1 group-last:before:hidden before:absolute before:left-2 sm:before:left-0 sm:before:ml-[6.5rem] before:h-full before:px-px before:bg-white/10 before:ml-[0.25rem] before:self-start before:-translate-x-1/2 before:translate-y-3">
-      <div className="absolute left-0 sm:left-24 w-6 h-6 bg-gray-900 rounded-full border-4 border-primary flex items-center justify-center -translate-x-1/2 sm:translate-x-0">
-        <div className="w-2 h-2 bg-primary rounded-full group-hover:scale-150 transition-transform"></div>
-      </div>
-      <div className="sm:absolute sm:left-0 sm:w-20 sm:text-right text-xs font-semibold text-purple uppercase tracking-wider mb-2 sm:mb-0 mt-1">
-        {data.date}
-      </div>
-      <div className="black-gradient border border-white/[0.1] p-6 rounded-2xl w-full hover:-translate-y-1 transition-transform hover:border-purple/30">
-        <div className="flex items-center gap-3 mb-2">
-          {isEducation ? <FaGraduationCap className="text-purple text-xl" /> : <FaBriefcase className="text-purple text-xl" />}
-          <h3 className="text-xl font-bold text-white">{data.title}</h3>
-        </div>
-        <div className="text-lg font-medium text-gray-300 mb-3">{data.institution}</div>
-        <p className="text-[#C1C2D3] text-sm leading-relaxed">{data.description}</p>
-      </div>
-    </div>
-  </motion.div>
-);
+const EASE = [0.22, 1, 0.36, 1];
+
+const isSafeHref = (href) => {
+  if (!href) return null;
+  if (href.startsWith('/certificates/')) return href;
+  return sanitizeExternalUrl(href);
+};
 
 const Experience = () => {
-  const education = [
-    {
-      title: "B.Tech in Data Science",
-      institution: "GL Bajaj Institute of Technology & Management",
-      date: "2024 - 2028",
-      description: "Pursuing Bachelor of Technology with a focus on Data Science, Machine Learning, and Software Development."
-    }
-  ];
-
-  const experience = [
-    {
-      title: "Freelance Web Developer",
-      institution: "Shine Group",
-      date: "Feb 2026 - Present",
-      description: "Designed and developed responsive portfolio websites and e-commerce platforms for local clients using React and Tailwind CSS."
-    }
-  ];
-
   return (
-    <section id="experience" className="py-20 relative">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            Experience & <span className="text-purple">Education</span>
-          </h2>
-        </motion.div>
-
-        <div className="space-y-12">
-          <div>
-            <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3 ml-4 sm:ml-0">
-              <FaBriefcase className="text-purple" /> Experience
-            </h3>
-            <div className="space-y-4">
-              {experience.map((item, index) => (
-                <TimelineItem key={index} data={item} isEducation={false} index={index} />
-              ))}
-            </div>
+    <section id="experience" className="section-band bg-bg-primary border-b border-border">
+      <div className="container-shell">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="max-w-xl">
+            <p className="section-kicker mb-3">04 · Experience</p>
+            <h2 className="section-title">Education and practical work</h2>
           </div>
+          <p className="text-sm text-ink-secondary max-w-md leading-relaxed">
+            Freelance client work, coursework, virtual job simulations, hackathons and
+            independent projects are listed separately for accuracy.
+          </p>
+        </div>
 
-          <div>
-            <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3 ml-4 sm:ml-0">
-              <FaGraduationCap className="text-purple" /> Education
-            </h3>
-            <div className="space-y-4">
-              {education.map((item, index) => (
-                <TimelineItem key={index} data={item} isEducation={true} index={index} />
-              ))}
+        <div className="border-t border-border divide-y divide-border">
+          {EXPERIENCE_GROUPS.map((group) => (
+            <div
+              key={group.id}
+              className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start"
+            >
+              <div className="lg:col-span-3">
+                <h3 className="font-mono text-xs text-accent lg:pt-1">{group.title}</h3>
+              </div>
+
+              <div className="lg:col-span-9 divide-y divide-border-subtle">
+                {group.items.map((item, idx) => {
+                  const safeHref = isSafeHref(item.link);
+                  const isExternal = safeHref && /^https?:\/\//.test(safeHref);
+                  return (
+                    <motion.article
+                      key={`${item.title}-${idx}`}
+                      initial={{ y: 8 }}
+                      whileInView={{ y: 0 }}
+                      viewport={{ once: true, amount: 'some' }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      className="py-6 first:pt-0 last:pb-0"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 mb-2">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <h4 className="text-lg font-medium text-ink-primary">
+                            {item.title}
+                          </h4>
+                          <span className="font-mono text-xs text-ink-muted">
+                            {item.badge}
+                          </span>
+                        </div>
+                        <span className="font-mono text-xs text-ink-muted shrink-0 tabular-figures">
+                          {item.period}
+                        </span>
+                      </div>
+
+                      <p className="text-sm text-ink-primary/85 mb-3">{item.organization}</p>
+
+                      <p className="text-sm text-ink-secondary leading-relaxed max-w-[68ch]">
+                        {item.description}
+                      </p>
+
+                      {item.highlights?.length > 0 && (
+                        <ul className="mt-3 space-y-1.5 list-disc list-inside text-sm text-ink-muted">
+                          {item.highlights.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {safeHref && (
+                        <a
+                          href={safeHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-accent transition-colors duration-150"
+                        >
+                          <span>{item.linkLabel || (isExternal ? 'View link' : 'Open document')}</span>
+                          <FiArrowUpRight size={13} aria-hidden="true" />
+                        </a>
+                      )}
+                    </motion.article>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

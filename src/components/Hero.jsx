@@ -1,85 +1,113 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Typewriter } from 'react-simple-typewriter';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { SiLeetcode } from 'react-icons/si';
+import { FiArrowRight, FiCode, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { PROFILE } from '../data/profile';
+
+const EASE = [0.22, 1, 0.36, 1];
+
+const LEDGER_ROWS = [
+  { label: 'Availability', value: 'Internships', active: true },
+  { label: 'Degree', value: 'B.Tech Data Science' },
+  { label: 'Institution', value: 'GL Bajaj, 2028' },
+  { label: 'Location', value: PROFILE.location },
+  { label: 'Primary stack', value: 'Python, C++, SQL, React' },
+];
 
 const Hero = () => {
   return (
-    <section id="home" className="h-screen w-full relative flex items-center justify-center overflow-hidden pt-20">
-      
-      {/* Spotlights */}
-      <div>
-        <div className="animate-spotlight pointer-events-none absolute z-[1] w-[138%] lg:w-[84%] opacity-0 -top-40 -left-10 md:-left-32 md:-top-20 h-screen bg-white/20 blur-[151px] rounded-[50%]" />
-        <div className="animate-spotlight pointer-events-none absolute z-[1] lg:w-[84%] opacity-0 h-[80vh] w-[50vw] top-10 left-full bg-purple/20 blur-[151px] rounded-[50%]" style={{ animationDelay: '1s' }} />
-        <div className="animate-spotlight pointer-events-none absolute z-[1] lg:w-[84%] opacity-0 left-80 top-28 h-[80vh] w-[50vw] bg-blue-500/20 blur-[151px] rounded-[50%]" style={{ animationDelay: '2s' }} />
-      </div>
-
-      {/* Grid Background */}
-      <div className="h-screen w-full dark:bg-black-100 bg-white dark:bg-grid-white bg-grid-black absolute top-0 left-0 flex items-center justify-center">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
-      </div>
-
-      <div className="flex justify-center relative my-20 z-10">
-        <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
-          <p className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
-            Hello, World!
-          </p>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+    <section
+      id="home"
+      className="bg-bg-primary border-b border-border pt-28 pb-20 sm:pt-36 sm:pb-24"
+    >
+      <div className="container-shell">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="my-4"
+            transition={{ duration: 0.4, ease: EASE }}
+            className="lg:col-span-8"
           >
-            <h1 className="font-bold text-center text-[40px] md:text-5xl lg:text-7xl">
-              I am <span className="text-purple">Shikhar Maurya</span>
+            <p className="font-mono text-sm text-accent mb-5">
+              {PROFILE.name} — {PROFILE.roleSummary}
+            </p>
+
+            <h1 className="text-display font-medium text-ink-primary max-w-[18ch] mb-6">
+              {PROFILE.headline}
             </h1>
+
+            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[54ch] mb-8">
+              Undergraduate developer building testable backend APIs, machine learning
+              pipelines and web applications while practicing algorithms in C++.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 mb-10">
+              <a href="#projects" className="btn-primary">
+                <span>View projects</span>
+                <FiArrowRight size={16} aria-hidden="true" />
+              </a>
+              <a href="#contact" className="btn-secondary">
+                Get in touch
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 text-sm text-ink-secondary">
+              <a
+                href={PROFILE.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-ink-primary transition-colors duration-150"
+              >
+                <FiGithub size={16} aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={PROFILE.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-ink-primary transition-colors duration-150"
+              >
+                <FiLinkedin size={16} aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={PROFILE.links.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-ink-primary transition-colors duration-150"
+              >
+                <FiCode size={16} aria-hidden="true" />
+                <span>LeetCode</span>
+              </a>
+            </div>
           </motion.div>
 
-          <div className="text-center md:tracking-wider my-4 text-sm md:text-lg lg:text-2xl h-10 text-blue-100">
-            <span className="mr-2">I am a</span>
-            <span className="font-semibold text-white">
-              <Typewriter
-                words={['B.Tech Data Science Student', 'Software Developer', 'Problem Solver', 'Tech Enthusiast']}
-                loop={true}
-                cursor
-                cursorStyle="_"
-                typeSpeed={70}
-                deleteSpeed={50}
-                delaySpeed={1000}
-              />
-            </span>
-          </div>
-
-          <p className="text-center text-blue-100 max-w-lg text-sm md:text-base mt-2 mb-8">
-            Passionate about AI, Data Science, Web Development, and crafting elegant solutions to complex problems.
-          </p>
-
-          <a href="#projects">
-            <button className="relative inline-flex h-12 w-full md:w-60 overflow-hidden rounded-lg p-[1px] focus:outline-none">
-              <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
-              <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-lg bg-slate-950 px-7 text-sm font-medium text-white backdrop-blur-3xl gap-2 hover:bg-slate-900 transition-colors">
-                Show my work
-                <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M429.6 92.1c4.9-11.9 2.1-25.6-7-34.7s-22.8-11.9-34.7-7l-352 144c-14.2 5.8-22.2 20.8-19.3 35.8s16.1 25.8 31.4 25.8H224V432c0 15.3 10.8 28.4 25.8 31.4s30-5.1 35.8-19.3l144-352z"></path>
-                </svg>
-              </span>
-            </button>
-          </a>
-
-          <div className="flex gap-6 mt-12">
-            <a href="https://github.com/LexonPro" target="_blank" rel="noopener noreferrer" className="border border-white/[.2] rounded-full black-gradient w-12 h-12 flex justify-center items-center hover:scale-110 transition-transform text-white">
-              <FaGithub size={20} />
-            </a>
-            <a href="https://www.linkedin.com/in/lexonpro" target="_blank" rel="noopener noreferrer" className="border border-white/[.2] rounded-full black-gradient w-12 h-12 flex justify-center items-center hover:scale-110 transition-transform text-white">
-              <FaLinkedin size={20} />
-            </a>
-            <a href="https://leetcode.com/LexonPro" target="_blank" rel="noopener noreferrer" className="border border-white/[.2] rounded-full black-gradient w-12 h-12 flex justify-center items-center hover:scale-110 transition-transform text-white">
-              <SiLeetcode size={20} />
-            </a>
-          </div>
-
+          <motion.aside
+            aria-label="Developer summary"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.06, ease: EASE }}
+            className="lg:col-span-4 border-t border-border pt-6"
+          >
+            <dl className="divide-y divide-border-subtle">
+              {LEDGER_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="py-3 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4"
+                >
+                  <dt className="text-xs font-mono text-ink-muted shrink-0">{row.label}</dt>
+                  <dd className="text-sm text-ink-primary text-right inline-flex items-center gap-2 tabular-figures">
+                    {row.active && (
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{row.value}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </motion.aside>
         </div>
       </div>
     </section>
